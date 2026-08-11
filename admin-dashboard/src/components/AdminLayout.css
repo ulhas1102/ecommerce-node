@@ -1,0 +1,206 @@
+/* src/components/AdminLayout.css */
+
+/* 1. Theme Variables - Dark Tech Premium */
+:root {
+    --sidebar-bg: #0f172a;
+    --sidebar-text: #94a3b8;
+    --sidebar-brand: #ffffff;
+    --sidebar-hover-bg: #1e293b;
+    --sidebar-active-bg: #3b82f6;
+    --sidebar-active-text: #ffffff;
+    --sidebar-width: 260px;
+    --sidebar-collapsed: 76px;
+    --navbar-height: 70px;
+    --body-bg: #f1f5f9;
+}
+
+/* 2. Global Lock (Kills full-page scroll) */
+body {
+    margin: 0;
+    overflow: hidden;
+    /* CRITICAL: Prevents the whole browser from scrolling */
+    background-color: var(--body-bg);
+}
+
+.admin-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* 3. Desktop Sidebar */
+.admin-sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    z-index: 1040;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-sidebar.collapsed {
+    width: var(--sidebar-collapsed);
+}
+
+/* --- Brand Section --- */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    height: var(--navbar-height);
+    padding: 0 1.5rem;
+    text-decoration: none;
+    color: var(--sidebar-brand);
+    font-weight: 700;
+    font-size: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.sidebar-brand:hover {
+    color: #ffffff;
+}
+
+.sidebar-brand .nav-icon {
+    font-size: 1.5rem;
+    margin-right: 0.75rem;
+    transition: margin 0.2s ease;
+}
+
+.brand-text {
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.2s, width 0.2s;
+}
+
+/* Collapsed Brand Fixes */
+.admin-sidebar.collapsed .sidebar-brand {
+    padding: 0;
+    justify-content: center;
+}
+
+.admin-sidebar.collapsed .sidebar-brand .nav-icon {
+    margin-right: 0;
+    /* Centers the top brand icon */
+}
+
+.admin-sidebar.collapsed .brand-text {
+    opacity: 0;
+    width: 0;
+    pointer-events: none;
+}
+
+/* --- Sidebar Links --- */
+.admin-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    color: var(--sidebar-text);
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+}
+
+.admin-sidebar .nav-link:hover {
+    background: var(--sidebar-hover-bg);
+    color: #fff;
+}
+
+.admin-sidebar .nav-link.active {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--sidebar-active-bg);
+    border-left: 3px solid var(--sidebar-active-bg);
+}
+
+.admin-sidebar .nav-icon {
+    font-size: 1.25rem;
+    min-width: 1.5rem;
+    margin-right: 1rem;
+    text-align: center;
+    transition: margin 0.2s ease;
+}
+
+.admin-sidebar .nav-text {
+    transition: opacity 0.2s, width 0.2s;
+}
+
+/* Collapsed Sidebar Links Fixes */
+.admin-sidebar.collapsed .nav-link {
+    padding: 0.8rem 0;
+    justify-content: center;
+}
+
+.admin-sidebar.collapsed .nav-icon {
+    margin-right: 0;
+    /* Perfectly centers the icon */
+}
+
+.admin-sidebar.collapsed .nav-text {
+    opacity: 0;
+    width: 0;
+    /* Removes text width so flexbox centers the icon properly */
+    pointer-events: none;
+}
+
+/* 4. Right Side Wrapper (Flex column for fixed header) */
+.admin-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 5. Fixed Top Navbar */
+.admin-navbar {
+    height: var(--navbar-height);
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+    z-index: 1030;
+    padding: 0 1.5rem;
+}
+
+/* 6. Scrollable Main Content Area */
+.admin-main {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--body-bg);
+    padding: 1.5rem;
+}
+
+/* Custom Scrollbar for Main Content */
+.admin-main::-webkit-scrollbar {
+    width: 6px;
+}
+
+.admin-main::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.admin-main::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* 7. Mobile Overrides */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        display: none;
+    }
+
+    .admin-navbar {
+        padding: 0 1rem;
+    }
+
+    .admin-main {
+        padding: 1rem;
+    }
+}

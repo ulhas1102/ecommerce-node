@@ -1,0 +1,21 @@
+/* 1. Force the browser root and body to allow vertical document scrolling */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  /* Forces the window scrollbar to stay active */
+}
+
+/* 2. Ensure React's root wrapper scales naturally with content flow */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: visible !important;
+}
